@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Pratidhi Foods</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Karla:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20260713">
+  <link rel="stylesheet" href="css/admin.css?v=20260713">
+</head>
+<body class="admin">
+
+<!-- ================= LOGIN ================= -->
+<div class="login-screen" id="login-screen">
+  <form class="login-card" id="login-form">
+    <img class="login-logo" src="images/logo.jpg" alt="Pratidhi logo">
+    <h1>Admin Login</h1>
+    <p class="login-sub">Edit photos, videos, products and page text</p>
+    <p class="login-error" id="login-error">Incorrect username or password. Please try again.</p>
+    <div class="field">
+      <label for="login-user">Username</label>
+      <input id="login-user" name="username" type="text" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="login-pass">Password</label>
+      <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="btn btn--primary">Sign in</button>
+    <a class="login-back" href="index.html">&larr; Back to website</a>
+  </form>
+</div>
+
+<!-- ================= ADMIN SHELL ================= -->
+<div class="admin-shell" id="admin-shell">
+
+  <div class="admin-bar">
+    <div class="wrap">
+      <img src="images/logo.jpg" alt="">
+      <img class="wordmark wordmark--admin" src="images/pratidhi-wordmark.png" alt="Pratidhi"> <b>Admin</b>
+      <div class="spacer">
+        <a class="btn btn--ghost" href="index.html" target="_blank" rel="noopener">Open website &nearr;</a>
+        <button class="btn btn--primary" id="logout-btn" type="button">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-tabs">
+    <div class="wrap">
+      <button class="tab-btn is-active" data-tab="gallery" type="button">1 &middot; Photos &amp; Videos</button>
+      <button class="tab-btn" data-tab="products" type="button">2 &middot; Products</button>
+      <button class="tab-btn" data-tab="content" type="button">3 &middot; Page Text</button>
+      <button class="tab-btn" data-tab="settings" type="button">4 &middot; Backup &amp; Settings</button>
+    </div>
+  </div>
+
+  <main class="admin-main">
+    <div class="wrap">
+
+      <div class="admin-note">
+        <b>How it works:</b> everything you save appears on the website <b>immediately in this
+        browser</b> &mdash; open the site in another tab and refresh to see it. Your edits are kept
+        even after closing the browser. To move edits to another computer, or to hand them to your
+        web developer for permanent publishing, use <b>Backup &amp; Settings &rarr; Export</b>.
+      </div>
+
+      <!-- ============ 1. GALLERY ============ -->
+      <section class="tab-panel is-active" id="tab-gallery">
+        <div class="panel-head">
+          <div>
+            <h2>Photos &amp; Videos</h2>
+            <p>These appear on the Gallery page. Items marked &starf; featured also show on the Home page.</p>
+          </div>
+          <button class="btn btn--primary" id="gallery-add-btn" type="button">+ Add photo / video</button>
+        </div>
+
+        <form class="editor" id="gallery-editor" hidden>
+          <h3 id="gallery-editor-title">Add to gallery</h3>
+
+          <div class="radio-row" role="radiogroup" aria-label="Item type">
+            <label><input type="radio" name="g-type" value="image" checked> Photo</label>
+            <label><input type="radio" name="g-type" value="video"> Video</label>
+          </div>
+
+          <div id="g-image-fields">
+            <label class="drop-zone" id="g-drop">
+              <input type="file" id="g-file" accept="image/jpeg,image/png,image/webp,image/*">
+              <b>Click to choose a photo</b> or drag &amp; drop it here<br>
+              <span class="hint">JPG / PNG / WebP work best. iPhone HEIC photos may fail &mdash; if so, choose
+              &ldquo;Most compatible&rdquo; in iPhone camera settings or send the photo through WhatsApp first.</span>
+              <span class="upload-preview" id="g-preview"><img alt="Preview"></span>
+            </label>
+            <div class="field" style="margin-top:14px;">
+              <label for="g-image-url">&hellip;or paste an image URL</label>
+              <input id="g-image-url" type="text" placeholder="https://example.com/photo.jpg">
+            </div>
+          </div>
+
+          <div id="g-video-fields" hidden>
+            <div class="field">
+              <label for="g-video-url">Video link</label>
+              <input id="g-video-url" type="text" placeholder="YouTube link, or a video file path like videos/pratidhi-video-1.mp4">
+              <p class="hint">Easiest: upload the video to YouTube and paste its link here &mdash; free hosting,
+              plays everywhere, uses no storage. A direct .mp4 link also works.</p>
+            </div>
+            <div class="field">
+              <label for="g-poster-url">Thumbnail image (optional, for .mp4 links)</label>
+              <input id="g-poster-url" type="text" placeholder="images/gallery/video-poster-1.jpg">
+              <p class="hint">YouTube links get a thumbnail automatically &mdash; leave this empty for YouTube.</p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="g-caption">Caption (shown under the item)</label>
+              <input id="g-caption" type="text" placeholder="e.g. Mango Pickle — മാങ്ങ അച്ചാർ · 200 g">
+            </div>
+            <div class="field">
+              <label for="g-category">Category (used by the filter buttons)</label>
+              <select id="g-category">
+                <option value="curry-powders">Curry Powders</option>
+                <option value="pickles" selected>Pickles</option>
+                <option value="chutney-powders">Chutney Powders</option>
+                <option value="kitchen">From Our Kitchen</option>
+                <option value="videos">Videos</option>
+                <option value="brand">Behind the Brand</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="g-featured" style="width:auto;"> &starf; Also show on the Home page
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn--primary" type="submit">Save item</button>
+            <button class="btn btn--ghost" type="button" id="gallery-cancel-btn">Cancel</button>
+          </div>
+        </form>
+
+        <div class="admin-list" id="gallery-list"></div>
+      </section>
+
+      <!-- ============ 2. PRODUCTS ============ -->
+      <section class="tab-panel" id="tab-products">
+        <div class="panel-head">
+          <div>
+            <h2>Products</h2>
+            <p>Shown on the Products page; the first 8 appear as Home page favourites. Use &uarr; &darr; to reorder.</p>
+          </div>
+          <button class="btn btn--primary" id="product-add-btn" type="button">+ Add product</button>
+        </div>
+
+        <form class="editor" id="product-editor" hidden>
+          <h3 id="product-editor-title">Add product</h3>
+          <div class="form-row">
+            <div class="field">
+              <label for="p-name">Product name (English)</label>
+              <input id="p-name" type="text" required placeholder="e.g. Mango Pickle">
+            </div>
+            <div class="field">
+              <label for="p-ml">Product name (Malayalam)</label>
+              <input id="p-ml" type="text" lang="ml" class="ml-input" placeholder="e.g. മാങ്ങ അച്ചാർ">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="p-category">Category</label>
+              <select id="p-category">
+                <option value="curry-powders">Curry Powders</option>
+                <option value="pickles" selected>Pickles</option>
+                <option value="chutney-powders">Chutney Powders</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="p-badge">Badge shown on the photo (optional)</label>
+              <input id="p-badge" type="text" placeholder="e.g. Best Seller, Home Made">
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-desc">Short description</label>
+            <textarea id="p-desc" rows="3" placeholder="One or two lines about the product…"></textarea>
+          </div>
+          <div class="field">
+            <label for="p-pack">Pack sizes &mdash; always use small &lsquo;g&rsquo; (e.g. 100 g &middot; 250 g packs)</label>
+            <input id="p-pack" type="text" placeholder="e.g. 100 g · 200 g jars">
+          </div>
+          <label class="drop-zone" id="p-drop">
+            <input type="file" id="p-file" accept="image/jpeg,image/png,image/webp,image/*">
+            <b>Click to choose a product photo</b> or drag &amp; drop it here
+            <span class="upload-preview" id="p-preview"><img alt="Preview"></span>
+          </label>
+          <div class="field" style="margin-top:14px;">
+            <label for="p-image-url">&hellip;or type an image path / URL (leave as-is to keep the current photo)</label>
+            <input id="p-image-url" type="text" placeholder="images/products/mango-pickle.jpg">
+          </div>
+          <div class="actions">
+            <button class="btn btn--primary" type="submit">Save product</button>
+            <button class="btn btn--ghost" type="button" id="product-cancel-btn">Cancel</button>
+          </div>
+        </form>
+
+        <div class="admin-list" id="product-list"></div>
+      </section>
+
+      <!-- ============ 3. PAGE TEXT ============ -->
+      <section class="tab-panel" id="tab-content">
+        <div class="panel-head">
+          <div>
+            <h2>Page Text</h2>
+            <p>Edit the headings and paragraphs of every page &mdash; English and Malayalam.</p>
+          </div>
+        </div>
+        <div class="step-hint">
+          <span aria-hidden="true">&#9998;</span>
+          <span><b>Type in any box, then press &ldquo;Save all text changes&rdquo; at the bottom.</b>
+          Leave a box empty to use the original wording. Changed boxes turn yellow until saved.</span>
+        </div>
+        <form id="content-form">
+          <div id="content-groups"></div>
+          <div class="save-bar">
+            <button class="btn btn--primary" type="submit">Save all text changes</button>
+            <button class="btn btn--ghost" type="button" id="content-clear-btn">Restore original text</button>
+            <span class="hint" id="content-status"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ 4. SETTINGS ============ -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="settings-grid">
+
+          <div class="editor" style="margin-bottom:0;">
+            <h3>Backup &amp; restore</h3>
+            <p class="hint" style="margin-bottom:16px;">Downloads one file containing all your photos, videos,
+            products and text edits. Keep it safe &mdash; restore it on any computer, or send it to your web
+            developer to publish the changes permanently for all visitors.</p>
+            <div class="actions">
+              <button class="btn btn--primary" id="export-btn" type="button">Export content (.json)</button>
+              <label class="btn btn--ghost" style="cursor:pointer;">
+                Import content
+                <input type="file" id="import-file" accept="application/json" hidden>
+              </label>
+            </div>
+            <hr style="border:0; border-top:1px dashed var(--line); margin:22px 0;">
+            <h3>Storage used in this browser</h3>
+            <div class="storage-meter"><i id="storage-bar" style="width:0%"></i></div>
+            <p class="hint" id="storage-text">&mdash;</p>
+            <p class="hint">Tip: for videos, paste YouTube links &mdash; they use no storage at all.</p>
+            <hr style="border:0; border-top:1px dashed var(--line); margin:22px 0;">
+            <h3>Start over</h3>
+            <p class="hint" style="margin-bottom:12px;">Removes all edits in this browser and restores the original website content.</p>
+            <button class="btn btn--ghost" id="reset-btn" type="button">Reset everything to original</button>
+          </div>
+
+          <form class="editor" id="password-form" style="margin-bottom:0;">
+            <h3>Change admin password</h3>
+            <div class="field">
+              <label for="s-current">Current password</label>
+              <input id="s-current" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="field">
+              <label for="s-new">New password</label>
+              <input id="s-new" type="password" autocomplete="new-password" minlength="8" required>
+              <p class="hint">At least 8 characters. Applies in this browser.</p>
+            </div>
+            <div class="field">
+              <label for="s-confirm">Confirm new password</label>
+              <input id="s-confirm" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="actions">
+              <button class="btn btn--primary" type="submit">Update password</button>
+            </div>
+            <hr style="border:0; border-top:1px dashed var(--line); margin:22px 0;">
+            <p class="hint"><b>Security note:</b> this login protects against casual access &mdash; right for
+            demos and single-computer use. Before multiple editors use it in production, move authentication
+            to the hosting provider / CMS; the site is structured for that upgrade.</p>
+          </form>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/site-data.js?v=20260713"></script>
+<script src="js/store.js?v=20260713"></script>
+<script src="js/content-fields.js?v=20260713"></script>
+<script src="js/admin.js?v=20260713"></script>
+</body>
+</html>
